@@ -1,0 +1,20 @@
+# One-click deploy on Render. Render asks you for each setting marked sync: false.
+services:
+  - type: web
+    name: mailslot
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /
+    envVars:
+      - key: MAILSLOT_TRUST_PROXY
+        value: "true"
+      - key: MAILSLOT_TO
+        sync: false
+      - key: MAILSLOT_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAILSLOT_ALLOWED_ORIGINS
+        sync: false

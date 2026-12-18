@@ -1,0 +1,15 @@
+# One-click deploy on Netlify: the setup page is published from site/ and the form address is /api/submit.
+[build]
+  publish = "site"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Netlify asks for these when you deploy with the button.
+[template.environment]
+  MAILSLOT_TO = "The email address that receives the messages"
+  MAILSLOT_FROM = "Sender address on a domain verified with your email service"
+  RESEND_API_KEY = "Your Resend API key (or leave empty and use another service later)"
+  MAILSLOT_ALLOWED_ORIGINS = "Your website's address, like https://example.com"

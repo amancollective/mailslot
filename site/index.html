@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mailslot: working contact forms on any static site</title>
+  <meta name="description" content="A small, open source service that sends your website's contact form to your inbox, Slack or Discord. Deploy it free in a few minutes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <img src="logo.svg" alt="Mailslot" class="logo" width="220" height="60">
+    <h1>Working contact forms on any static site, with one line.</h1>
+    <p class="lede">Your website stays a plain HTML page. Mailslot is the small service that receives the form and sends it to your inbox, Slack or Discord. You host it yourself, for free, so the messages never pass through anyone else.</p>
+    <p class="cta"><a class="btn" href="#deploy">Set it up</a> <a class="btn ghost" href="https://github.com/amancollective/mailslot">See the code</a></p>
+  </header>
+
+  <main>
+    <section class="steps" aria-label="How it works">
+      <div><span>1</span><h2>Deploy Mailslot</h2><p>One click on Netlify, Vercel or Render. Free on all three for a normal website's traffic.</p></div>
+      <div><span>2</span><h2>Add two settings</h2><p>Where messages go, and your site's address so nobody else can use your form.</p></div>
+      <div><span>3</span><h2>Paste your form</h2><p>Build it below, copy it into your page, and send yourself a test.</p></div>
+    </section>
+
+    <section id="deploy">
+      <h2>1. Deploy</h2>
+      <p>Pick one. Each copies Mailslot into your GitHub account and asks for your settings.</p>
+      <div class="hosts">
+        <a class="host" href="https://app.netlify.com/start/deploy?repository=https://github.com/amancollective/mailslot"><b>Netlify</b><span>Form address: <code>https://your-site.netlify.app/api/submit</code></span></a>
+        <a class="host" href="https://vercel.com/new/clone?repository-url=https://github.com/amancollective/mailslot&amp;env=MAILSLOT_TO,MAILSLOT_FROM,RESEND_API_KEY,MAILSLOT_ALLOWED_ORIGINS"><b>Vercel</b><span>Form address: <code>https://your-project.vercel.app/api/submit</code></span></a>
+        <a class="host" href="https://render.com/deploy?repo=https://github.com/amancollective/mailslot"><b>Render</b><span>Form address: <code>https://your-service.onrender.com/</code></span></a>
+      </div>
+      <p class="small">Prefer your own server? <a href="https://github.com/amancollective/mailslot#on-your-own-server">Run it with Docker or Node</a>.</p>
+    </section>
+
+    <section>
+      <h2>2. Settings</h2>
+      <p>Sending email needs a free account with an email service. <a href="https://resend.com">Resend</a> is the quickest to set up: verify your domain there, create an API key and paste it in. Postmark and SendGrid work too, and so does Slack or Discord on their own.</p>
+      <table>
+        <thead><tr><th>Setting</th><th>What to put</th></tr></thead>
+        <tbody>
+          <tr><td><code>MAILSLOT_TO</code></td><td>The email address that should receive messages.</td></tr>
+          <tr><td><code>MAILSLOT_FROM</code></td><td>The sender, on a domain you verified with your email service, like <code>forms@yourdomain.com</code>.</td></tr>
+          <tr><td><code>RESEND_API_KEY</code></td><td>Your key from Resend. Or <code>POSTMARK_TOKEN</code> or <code>SENDGRID_API_KEY</code> instead.</td></tr>
+          <tr><td><code>MAILSLOT_ALLOWED_ORIGINS</code></td><td>Your website's address, like <code>https://yourdomain.com</code>. Separate several with commas.</td></tr>
+          <tr><td><code>MAILSLOT_WEBHOOK_URL</code></td><td>Optional. A Slack or Discord webhook address to get messages there too.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Open your Mailslot address in a browser to check: it says "Mailslot is ready", or tells you which setting is missing. <a href="https://github.com/amancollective/mailslot/blob/main/docs/settings.md">All settings</a>.</p>
+    </section>
+
+    <section id="builder">
+      <h2>3. Build your form</h2>
+      <div class="builder">
+        <form id="opts" class="opts" aria-label="Form options">
+          <label>Your Mailslot address <input id="endpoint" type="url" placeholder="https://your-site.netlify.app/api/submit" spellcheck="false"></label>
+          <fieldset><legend>Fields</legend>
+            <label><input type="checkbox" name="field" value="name" checked> Name</label>
+            <label><input type="checkbox" name="field" value="email" checked> Email</label>
+            <label><input type="checkbox" name="field" value="phone"> Phone</label>
+            <label><input type="checkbox" name="field" value="company"> Company</label>
+            <label><input type="checkbox" name="field" value="message" checked> Message</label>
+          </fieldset>
+          <label>Button text <input id="button" value="Send"></label>
+          <label>Email subject (optional) <input id="subject" placeholder="Website enquiry"></label>
+          <label class="row"><input type="checkbox" id="stay" checked> Stay on the page and show "Thanks" (adds a few lines of script)</label>
+        </form>
+        <div class="out">
+          <div class="out-head"><h3>Paste this into your page</h3><button type="button" class="btn small" id="copy">Copy</button></div>
+          <pre><code id="code"></code></pre>
+          <p class="small" id="copied" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What stops spam</h2>
+      <ul class="ticks">
+        <li>A hidden field that only bots fill in.</li>
+        <li>A check that the form wasn't sent faster than a person can type.</li>
+        <li>A limit on links, and words you choose to block.</li>
+        <li>Only your own website can use your form, and each visitor can send a few messages every ten minutes.</li>
+      </ul>
+      <p>Spam is dropped quietly, so bots don't learn how to get around it. If your email service is down, the visitor is told the message wasn't sent, so nothing is lost without anyone knowing.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Mailslot is free and open source under the AGPL-3.0 licence. <a href="https://github.com/amancollective/mailslot">Source code</a> · Made by <a href="https://amandudeja.com">Aman Dudeja</a>, who can set it up for you.</p>
+  </footer>
+</body>
+</html>
