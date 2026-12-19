@@ -50,3 +50,6 @@ input[type=checkbox] { accent-color: var(--violet); }
 .ticks { padding-left: 1.2em; color: var(--body); }
 .foot { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .92rem; }
 @media (max-width: 760px) { .steps, .hosts, .builder { grid-template-columns: 1fr; } }
+
+/* Keep the hidden attribute working on elements that set their own display. */
+[hidden] { display: none !important; }
